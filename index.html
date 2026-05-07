@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Fresh FG | Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #1a1a1a; }
+        .glass-card { background: #ffffff; border: 1px solid #e5e5e5; }
+        
+        .status-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+        
+        .h-screen-constrained { height: 100vh; max-height: 100vh; overflow: hidden; }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 3px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #d4d4d4; }
+        
+        .age-alert { color: #000; font-weight: 800; text-decoration: underline; text-decoration-color: #ef4444; }
+        .minimal-border { border-left: 3px solid #1a1a1a; }
+        .hold-border { border-left: 3px solid #ef4444; }
+    </style>
+</head>
+<body class="h-screen-constrained flex flex-col">
+
+    <!-- Minimal Header -->
+    <header class="h-14 bg-white border-b border-neutral-200 flex items-center justify-between px-6 flex-shrink-0">
+        <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-7 h-7 bg-black rounded flex items-center justify-center font-bold text-white text-xs">FF</div>
+                <h1 class="text-sm font-bold tracking-tight text-neutral-900 uppercase">Command Center <span class="font-normal text-neutral-400 ml-2">| FG Warehouse</span></h1>
+            </div>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 bg-black rounded-full status-pulse"></div>
+                <span class="text-[9px] font-bold text-neutral-500 uppercase tracking-widest">System Active</span>
+            </div>
+            <div class="h-4 w-px bg-neutral-200"></div>
+            <span class="text-[10px] font-medium text-neutral-500 uppercase">24 May 2024</span>
+        </div>
+    </header>
+
+    <main class="flex-grow p-6 flex flex-col gap-6 overflow-hidden">
+        
+        <!-- Minimal KPI Row -->
+        <div class="grid grid-cols-4 gap-6 flex-shrink-0">
+            <div class="glass-card p-4 rounded shadow-sm minimal-border">
+                <p class="text-neutral-400 text-[9px] font-bold uppercase tracking-widest mb-1">Total FG Stock</p>
+                <h3 class="text-xl font-bold">12,450 <span class="text-[10px] text-neutral-400 font-normal">PLT</span></h3>
+            </div>
+            <div class="glass-card p-4 rounded shadow-sm hold-border">
+                <p class="text-neutral-400 text-[9px] font-bold uppercase tracking-widest mb-1">Active Holds</p>
+                <h3 class="text-xl font-bold text-red-600">08 <span class="text-[10px] text-neutral-400 font-normal">Batches</span></h3>
+            </div>
+            <div class="glass-card p-4 rounded shadow-sm border-l-3 border-neutral-300">
+                <p class="text-neutral-400 text-[9px] font-bold uppercase tracking-widest mb-1">Near Expiry</p>
+                <h3 class="text-xl font-bold">142 <span class="text-[10px] text-neutral-400 font-normal">SKUs</span></h3>
+            </div>
+            <div class="glass-card p-4 rounded shadow-sm border-l-3 border-neutral-300">
+                <p class="text-neutral-400 text-[9px] font-bold uppercase tracking-widest mb-1">Avg Age</p>
+                <h3 class="text-xl font-bold">4.2 <span class="text-[10px] text-neutral-400 font-normal">Days</span></h3>
+            </div>
+        </div>
+
+        <div class="flex-grow grid grid-cols-12 gap-6 overflow-hidden">
+            
+            <!-- Left: Expanded Product Table -->
+            <div class="col-span-8 flex flex-col overflow-hidden glass-card rounded shadow-sm">
+                <div class="p-4 border-b border-neutral-100 flex justify-between items-center flex-shrink-0">
+                    <h4 class="font-bold text-neutral-800 text-xs uppercase tracking-widest">Inventory Ageing & FEFO Status</h4>
+                    <span class="text-[9px] font-bold text-neutral-400">TABLE SCROLL ENABLED</span>
+                </div>
+                <div class="flex-grow overflow-y-auto custom-scrollbar">
+                    <table class="w-full text-[11px] text-left">
+                        <thead class="bg-neutral-50 text-neutral-500 font-bold uppercase sticky top-0">
+                            <tr>
+                                <th class="px-6 py-3">Product Name</th>
+                                <th class="px-6 py-3">Batch ID</th>
+                                <th class="px-6 py-3">Expiry</th>
+                                <th class="px-6 py-3">Days</th>
+                                <th class="px-6 py-3">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-neutral-100">
+                            <tr><td class="px-6 py-3 font-semibold">Fresh Milk 1L</td><td class="px-6 py-3">BATCH-2201</td><td class="px-6 py-3">03-Jun</td><td class="px-6 py-3">4</td><td class="px-6 py-3">Healthy</td></tr>
+                            <tr class="bg-red-50/30"><td class="px-6 py-3 font-semibold">Yogurt Mixed Berry</td><td class="px-6 py-3">BATCH-1988</td><td class="px-6 py-3">28-May</td><td class="px-6 py-3 age-alert">14</td><td class="px-6 py-3 font-bold text-red-600">Critical</td></tr>
+                            <tr><td class="px-6 py-3 font-semibold">UHT Chocolate 200ml</td><td class="px-6 py-3">BATCH-5512</td><td class="px-6 py-3">01-Oct</td><td class="px-6 py-3">54</td><td class="px-6 py-3">Stable</td></tr>
+                            <tr><td class="px-6 py-3 font-semibold">Fresh Cream 250ml</td><td class="px-6 py-3">BATCH-2304</td><td class="px-6 py-3">05-Jun</td><td class="px-6 py-3">2</td><td class="px-6 py-3">Healthy</td></tr>
+                            <tr><td class="px-6 py-3 font-semibold">Mango Yogurt 150g</td><td class="px-6 py-3">BATCH-2401</td><td class="px-6 py-3">15-Jun</td><td class="px-6 py-3">1</td><td class="px-6 py-3">New</td></tr>
+                            <tr><td class="px-6 py-3 font-semibold">Butter Salted 250g</td><td class="px-6 py-3">BATCH-3011</td><td class="px-6 py-3">20-Dec</td><td class="px-6 py-3">12</td><td class="px-6 py-3">Healthy</td></tr>
+                            <tr><td class="px-6 py-3 font-semibold">Greek Yogurt 500g</td><td class="px-6 py-3">BATCH-4402</td><td class="px-6 py-3">10-Jun</td><td class="px-6 py-3">5</td><td class="px-6 py-3">Healthy</td></tr>
+                            <tr class="bg-red-50/30"><td class="px-6 py-3 font-semibold">Strawberry Milk 200ml</td><td class="px-6 py-3">BATCH-1109</td><td class="px-6 py-3">29-May</td><td class="px-6 py-3 age-alert">11</td><td class="px-6 py-3 font-bold text-red-600">Review</td></tr>
+                            <tr><td class="px-6 py-3 font-semibold">Whipped Cream</td><td class="px-6 py-3">BATCH-8821</td><td class="px-6 py-3">15-Jul</td><td class="px-6 py-3">8</td><td class="px-6 py-3">Healthy</td></tr>
+                            <tr><td class="px-6 py-3 font-semibold">Low Fat Milk 1L</td><td class="px-6 py-3">BATCH-9932</td><td class="px-6 py-3">06-Jun</td><td class="px-6 py-3">3</td><td class="px-6 py-3">Healthy</td></tr>
+                            <tr><td class="px-6 py-3 font-semibold">Chocolate Malt 1L</td><td class="px-6 py-3">BATCH-4451</td><td class="px-6 py-3">12-Jun</td><td class="px-6 py-3">2</td><td class="px-6 py-3">Healthy</td></tr>
+                            <tr><td class="px-6 py-3 font-semibold">Natural Yogurt 1kg</td><td class="px-6 py-3">BATCH-1123</td><td class="px-6 py-3">18-Jun</td><td class="px-6 py-3">1</td><td class="px-6 py-3">Healthy</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right: Minimalist Holds -->
+            <div class="col-span-4 flex flex-col gap-6 overflow-hidden">
+                
+                <div class="flex-grow glass-card rounded shadow-sm flex flex-col overflow-hidden hold-border">
+                    <div class="p-4 border-b border-neutral-100 flex justify-between items-center flex-shrink-0">
+                        <h4 class="font-bold text-neutral-800 text-xs uppercase tracking-widest">Active Holds</h4>
+                        <span class="text-[9px] font-bold text-red-600">ACTION REQ</span>
+                    </div>
+                    <div class="p-4 overflow-y-auto custom-scrollbar space-y-4">
+                        <div class="p-3 border border-neutral-100 rounded">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-[10px] font-bold">BATCH-MILK-204</span>
+                                <span class="text-[8px] font-bold text-neutral-400">QC-201</span>
+                            </div>
+                            <p class="text-[10px] text-neutral-500 leading-tight">Seal integrity check. 44 pallets restricted.</p>
+                        </div>
+                        <div class="p-3 border border-neutral-100 rounded">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-[10px] font-bold">BATCH-YOG-882</span>
+                                <span class="text-[8px] font-bold text-neutral-400">QC-199</span>
+                            </div>
+                            <p class="text-[10px] text-neutral-500 leading-tight">Lab incubation results pending. System lock.</p>
+                        </div>
+                        <div class="p-3 border border-neutral-100 rounded">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-[10px] font-bold">BATCH-CHOC-441</span>
+                                <span class="text-[8px] font-bold text-neutral-400">QC-205</span>
+                            </div>
+                            <p class="text-[10px] text-neutral-500 leading-tight">Packaging print error. Re-labeling required.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Chart Area -->
+                <div class="h-44 glass-card rounded shadow-sm p-4 flex-shrink-0">
+                    <h4 class="text-[9px] font-bold text-neutral-400 uppercase tracking-widest mb-4">Storage Allocation</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-[10px] mb-1">
+                                <span class="font-medium text-neutral-500 uppercase">Available</span>
+                                <span class="font-bold">72%</span>
+                            </div>
+                            <div class="w-full h-1 bg-neutral-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-black w-[72%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[10px] mb-1">
+                                <span class="font-medium text-neutral-500 uppercase">Held / Restricted</span>
+                                <span class="font-bold">28%</span>
+                            </div>
+                            <div class="w-full h-1 bg-neutral-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-red-600 w-[28%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Footer -->
+    <footer class="h-8 bg-neutral-50 border-t border-neutral-200 px-6 flex items-center justify-between text-[9px] text-neutral-400 flex-shrink-0">
+        <div class="font-bold uppercase tracking-widest">Farm Fresh WMS Systems | Logistics Node 01</div>
+        <div class="flex gap-4 uppercase font-medium">
+            <span>Zone A-F Online</span>
+            <span>Auth: Admin-942</span>
+        </div>
+    </footer>
+
+</body>
+</html>
